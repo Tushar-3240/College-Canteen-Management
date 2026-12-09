@@ -1,0 +1,98 @@
+/* CanteenQ — canteen menu page */
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--text-3); padding: 20px 0 14px; }
+.crumbs a:hover { color: var(--primary-strong); }
+.crumbs [aria-current] { color: var(--text-2); font-weight: 600; }
+
+/* Canteen header */
+.menu-hero {
+    display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: 16px;
+}
+.menu-hero-photo { aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--primary-soft); }
+.menu-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.menu-hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 2px; }
+.menu-hero-tag { color: var(--text-2); margin-bottom: 14px; }
+.menu-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: .9rem; color: var(--text-2); }
+.menu-hero-meta > span:not(.crowd-pill) { display: inline-flex; align-items: center; gap: 6px; }
+.menu-hero-meta .icon { width: 17px; height: 17px; color: var(--text-3); }
+.menu-hero-meta b { color: var(--text); }
+.menu-hero .gauge { margin-right: 12px; transform: scale(1.15); }
+
+/* Toolbar */
+.menu-toolbar {
+    position: sticky; top: var(--header-h); z-index: 40; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 14px 0; margin-top: 12px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.menu-search {
+    flex: 1 1 300px; max-width: 440px; display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-pill); padding: 0 16px;
+}
+.menu-search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.menu-search .icon { color: var(--text-3); }
+.menu-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 11px 0; }
+.menu-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.chip[aria-pressed="true"] { background: #FFF4D6; border-color: #E5B400; color: #7A5B00; }
+.menu-sort select {
+    appearance: none; -webkit-appearance: none; border: 1.5px solid var(--line-strong); border-radius: var(--r-pill);
+    padding: 8px 36px 8px 16px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%236E625A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+    font-size: .9rem; font-weight: 500; cursor: pointer;
+}
+
+/* Two columns: categories + items */
+.menu-layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 24px 0 40px; }
+.menu-cats { position: sticky; top: calc(var(--header-h) + 84px); align-self: start; display: grid; gap: 2px; border-right: 1px solid var(--line); padding-right: 16px; }
+.menu-cats a { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 10px; font-weight: 500; color: var(--text-2); transition: background .2s, color .2s; }
+.menu-cats a span { color: var(--text-3); font-size: .85rem; }
+.menu-cats a:hover { background: var(--primary-tint); color: var(--text); }
+.menu-cats a.is-active { background: var(--primary-tint); color: var(--primary-strong); font-weight: 700; box-shadow: inset 3px 0 0 var(--primary); }
+.menu-cats a.is-empty { opacity: .4; }
+
+.menu-section { scroll-margin-top: calc(var(--header-h) + 90px); }
+.menu-section + .menu-section { margin-top: 12px; padding-top: 24px; border-top: 12px solid #F6EEE6; }
+.menu-section h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.menu-section h2 small { color: var(--text-3); font-weight: 500; font-size: .9rem; }
+
+/* Item rows (Swiggy-style: text left, photo + ADD right) */
+.menu-item { display: grid; grid-template-columns: 1fr 156px; gap: 24px; padding: 24px 0 34px; border-bottom: 1px solid var(--line); }
+.menu-item:last-child { border-bottom: 0; }
+.menu-item-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.best-tag { color: #D97706; font-size: .8rem; font-weight: 700; }
+.menu-item h3 { font-size: 1.08rem; margin: 0 0 2px; }
+.menu-item-price { font-weight: 600; margin: 0 0 10px; }
+.menu-item-desc { color: var(--text-2); font-size: .9rem; margin: 0; max-width: 46em; }
+.menu-item-oos { color: var(--error); font-size: .85rem; font-weight: 600; margin: 8px 0 0; }
+.menu-item-media { position: relative; width: 156px; height: 144px; border-radius: var(--r-md); background: var(--primary-soft); }
+.menu-item-media img, .menu-item-media .img-fallback { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); }
+.menu-item-media .add-slot { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); }
+.menu-item.is-unavailable .menu-item-media img, .menu-item.is-unavailable h3, .menu-item.is-unavailable .menu-item-price { filter: grayscale(1); opacity: .6; }
+
+@media (max-width: 900px) {
+    .menu-hero { grid-template-columns: 120px 1fr; }
+    .menu-hero .gauge { display: none; }
+    .menu-layout { grid-template-columns: 1fr; gap: 0; padding-top: 8px; }
+    .menu-cats {
+        position: sticky; top: calc(var(--header-h) + 118px); z-index: 30; display: flex; gap: 8px; overflow-x: auto;
+        border: 0; padding: 10px 0; background: var(--bg); scrollbar-width: none;
+    }
+    .menu-cats a { flex: none; border: 1.5px solid var(--line-strong); border-radius: var(--r-pill); padding: 6px 14px; font-size: .88rem; background: var(--surface); }
+    .menu-cats a span { margin-left: 6px; }
+    .menu-cats a.is-active { box-shadow: none; border-color: var(--primary); }
+    .menu-section { scroll-margin-top: calc(var(--header-h) + 180px); }
+}
+
+@media (max-width: 600px) {
+    .menu-hero { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+    .menu-hero-photo { aspect-ratio: 16 / 7; }
+    .menu-toolbar { gap: 10px; position: static; }          /* only the category chips stay pinned on phones */
+    .menu-search { max-width: none; }
+    .menu-filters { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+    .menu-filters .chip { padding: 7px 10px; font-size: .82rem; }
+    .switch { font-size: .82rem; gap: 6px; }
+    .menu-sort select { padding: 7px 30px 7px 12px; font-size: .82rem; }
+    .menu-cats { top: var(--header-h); }
+    .menu-section { scroll-margin-top: calc(var(--header-h) + 64px); }
+    .menu-item { grid-template-columns: 1fr 120px; gap: 14px; }
+    .menu-item-media { width: 120px; height: 112px; }
+    .menu-item-media .add-slot .add-btn, .menu-item-media .add-slot .stepper { min-width: 88px; }
+}

@@ -1,0 +1,8 @@
+# The database folder holds the SQL dump and setup scripts.
+# Block everything from the browser except the localhost-only setup check.
+<IfModule mod_authz_core.c>
+    Require all denied
+    <Files "check.php">
+        Require local
+    </Files>
+</IfModule>

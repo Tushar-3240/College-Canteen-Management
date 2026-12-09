@@ -1,0 +1,4 @@
+# lab_header.php is a helper, not a page
+<Files "lab_header.php">
+    Require all denied
+</Files>

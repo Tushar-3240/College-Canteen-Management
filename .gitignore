@@ -1,0 +1,12 @@
+# Photos uploaded through the admin panel (each install has its own)
+assets/images/food/uploads/*
+!assets/images/food/uploads/.htaccess
+!assets/images/food/uploads/index.html
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

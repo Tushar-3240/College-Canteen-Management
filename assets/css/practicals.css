@@ -1,0 +1,64 @@
+/* CanteenQ — Laboratory Demonstrations */
+.lab-hero { padding: 36px 0 8px; }
+.lab-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin-bottom: 6px; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.lab-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--shadow-sm); transition: transform .25s var(--ease), box-shadow .25s; }
+.lab-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.lab-num { font-family: var(--font-head); font-weight: 700; color: var(--primary-strong); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.lab-card h2 { font-size: 1.15rem; margin: 0; }
+.lab-card p { color: var(--text-2); font-size: .92rem; margin: 0; }
+.lab-card .lab-where { font-size: .82rem; color: var(--text-3); }
+.lab-links { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; }
+
+.lab-page { max-width: 900px; }
+.lab-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+.lab-box h2 { font-size: 1.15rem; }
+.lab-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.lab-form label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+.lab-form input, .lab-form select, .lab-form textarea { border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font-size: 1rem; background: #fff; outline: 0; min-width: 120px; }
+.lab-form textarea { font-family: ui-monospace, Consolas, monospace; min-width: 200px; }
+.lab-form input:focus, .lab-form select:focus, .lab-form textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.lab-result { margin-top: 18px; padding: 16px 18px; border-radius: var(--r-md); background: #E6F6EC; color: #135F33; font-size: 1.1rem; }
+.lab-result.is-error { background: #FDE6E3; color: #A3251B; }
+.lab-code { background: #1E1A17; color: #F4ECE4; border-radius: var(--r-md); padding: 16px 18px; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; overflow-x: auto; white-space: pre; line-height: 1.6; }
+.matrix-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: 14px; }
+.matrix { display: inline-grid; gap: 4px; padding: 8px 12px; border-left: 3px solid var(--text); border-right: 3px solid var(--text); border-radius: 8px; font-family: ui-monospace, Consolas, monospace; }
+.matrix span { min-width: 44px; text-align: right; padding: 2px 4px; }
+.matrix-caption { display: block; font-weight: 700; font-size: .85rem; color: var(--text-2); margin-bottom: 6px; }
+.lab-list { margin: 8px 0 0; padding-left: 24px; }
+.lab-list li { padding: 4px 0; }
+.lab-list code, .lab-box code { background: var(--primary-tint); color: var(--secondary); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.big-number { font-family: var(--font-head); font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 700; color: var(--primary-strong); line-height: 1; letter-spacing: -.03em; }
+
+/* Experiment 1 — JS calculator */
+.calc { width: min(320px, 100%); background: #1E1A17; border-radius: 24px; padding: 18px; box-shadow: var(--shadow-lg); }
+.calc-screen { background: #2B2521; color: #fff; border-radius: 14px; padding: 14px 16px; text-align: right; margin-bottom: 14px; min-height: 84px; }
+.calc-expr { font-size: .9rem; color: #A99D94; min-height: 1.3em; word-break: break-all; }
+.calc-out { font-family: var(--font-head); font-size: 2rem; word-break: break-all; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.calc-keys button { height: 56px; border-radius: 14px; border: 0; background: #39312C; color: #fff; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: transform .1s, background .2s; }
+.calc-keys button:active { transform: scale(.95); }
+.calc-keys .op { background: #4A3A30; color: var(--primary); }
+.calc-keys .eq { background: var(--primary-strong); grid-column: span 2; }
+.calc-keys .clr { background: #5A2A22; color: #FFB4A8; }
+
+/* Experiment 2 — text growing */
+.grow-stage { height: 220px; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-md); background: var(--primary-tint); text-align: center; }
+#growText { font-family: var(--font-head); font-weight: 700; color: var(--primary-strong); line-height: 1; white-space: nowrap; }
+.grow-status { font-family: ui-monospace, Consolas, monospace; color: var(--text-2); margin-top: 10px; }
+
+/* Experiment 4 — HTML + CSS info sheet */
+.info-sheet { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); font-size: .92rem; }
+.info-sheet caption { caption-side: top; text-align: left; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; padding-bottom: 10px; }
+.info-sheet th { background: var(--secondary); color: #fff; text-align: left; padding: 12px 14px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.info-sheet td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.info-sheet tbody tr:nth-child(even) td { background: #FFF6EE; }
+.info-sheet tbody tr:hover td { background: var(--primary-soft); }
+.info-sheet .tag-list span { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); font-size: .78rem; }
+.theme-dark .info-sheet { border-color: #3A322C; }
+.theme-dark .info-sheet td { background: #251F1B !important; color: #EDE3DA; border-color: #3A322C; }
+.theme-dark .info-sheet th { background: #E0621F; }
+.theme-dark .info-sheet .tag-list span { background: #3A322C; border-color: #4A3F37; }
+
+.table-scroll { overflow-x: auto; }
+.info-sheet { min-width: 560px; }
